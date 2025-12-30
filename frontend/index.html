@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Counter App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        #counter {
+            font-size: 72px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 30px 0;
+        }
+        button {
+            font-size: 20px;
+            padding: 15px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .increment {
+            background: #4CAF50;
+            color: white;
+        }
+        .decrement {
+            background: #f44336;
+            color: white;
+        }
+        .reset {
+            background: #ff9800;
+            color: white;
+        }
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Counter App</h1>
+        <div id="counter">0</div>
+        <div>
+            <button class="increment" onclick="increment()">+</button>
+            <button class="decrement" onclick="decrement()">-</button>
+            <button class="reset" onclick="reset()">Reset</button>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000';
+
+        async function fetchCounter() {
+            const response = await fetch(`${API_URL}/counter`);
+            const data = await response.json();
+            document.getElementById('counter').textContent = data.count;
+        }
+
+        async function increment() {
+            const response = await fetch(`${API_URL}/increment`, { method: 'POST' });
+            const data = await response.json();
+            document.getElementById('counter').textContent = data.count;
+        }
+
+        async function decrement() {
+            const response = await fetch(`${API_URL}/decrement`, { method: 'POST' });
+            const data = await response.json();
+            document.getElementById('counter').textContent = data.count;
+        }
+
+        async function reset() {
+            const response = await fetch(`${API_URL}/reset`, { method: 'POST' });
+            const data = await response.json();
+            document.getElementById('counter').textContent = data.count;
+        }
+
+        // Load counter on page load
+        fetchCounter();
+    </script>
+</body>
+</html>
